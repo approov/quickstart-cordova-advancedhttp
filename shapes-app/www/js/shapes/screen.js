@@ -60,6 +60,11 @@
 
     var SHAPE_GRAPHICS = [Graphic.CIRCLE, Graphic.SQUARE, Graphic.TRIANGLE, Graphic.RECTANGLE];
 
+    // Android 13 and later show their own confirmation when an app copies
+    // text, so there the toast is only announced to screen readers
+    var androidVersion = /Android (\d+)/.exec(navigator.userAgent);
+    var systemShowsCopy = androidVersion !== null && parseInt(androidVersion[1], 10) >= 13;
+
     var options = null;
     var els = {};
     var drawn = { graphic: null, outcome: null };
@@ -240,6 +245,9 @@
 
     function showToast(text) {
         els.toast.textContent = text;
+        if (systemShowsCopy) {
+            return;
+        }
         els.toast.classList.add("sa-toast-on");
         clearTimeout(toastTimer);
         toastTimer = setTimeout(function () {
