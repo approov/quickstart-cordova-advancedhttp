@@ -58,54 +58,46 @@ function onDeviceReady() {
     // UNCOMMENT IF USING APPROOV WITH SECRETS PROTECTION
     //cordova.plugin.http.approovAddSubstitutionHeader("Api-Key", "");
 
-    document.getElementById("helloButton").onclick = requestHello;
-    document.getElementById("shapeButton").onclick = requestShape;
+    document.getElementById("helloButton").onclick = () => startRequest("hello", HELLO_URL);
+    document.getElementById("shapeButton").onclick = () => startRequest("shape", SHAPE_URL);
+    Shapes.requests.subscribe(showState);
     console.log(TAG + ": Ready");
 }
 
-// Check connectivity
-function requestHello() {
-    console.log(TAG + ": Hello button pressed. Attempting to get a hello response from the Approov shapes server...");
-    updateDisplay("Checking connectivity...", "approov.png");
-    cordova.plugin.http.get(HELLO_URL, {}, requestHeaders(),
-        (response) => {
-            // the hello response is plain text: any 2xx means the app reached the API
-            console.log(TAG + ": Received a hello response from the Approov shapes server: " + response.status);
-            updateDisplay(response.status + ": Connected", "hello.png");
-        },
-        (response) => {
-            console.log(TAG + ": Error on hello request: " + response.status);
-            updateDisplay("" + response.status + ": " + response.error, "confused.png");
-        });
+// Sends one GET request with the Advanced HTTP plugin. done gets what the
+// plugin passes to its success or failure callback. Returns the request ID.
+function sendRequest(url, done) {
+    return cordova.plugin.http.get(url, {}, requestHeaders(), done, done);
 }
 
-// Request shape
-function requestShape() {
-    console.log(TAG + ": Shape button pressed. Attempting to get a shape response from the Approov shapes server...");
-    updateDisplay("Checking app authenticity...", "approov.png");
-    cordova.plugin.http.get(SHAPE_URL, {}, requestHeaders(),
-        (response) => {
-            try {
-                var shape = JSON.parse(response.data).shape.toLowerCase();
-                console.log(TAG + ": Received a shape response from the Approov shapes server: " + shape);
-                updateDisplay("200: OK", shape + ".png");
-            } catch(e) {
-                console.error(TAG + ": Malformed shape response, error: " + e.message);
-                console.error(TAG + ": in: " + JSON.stringify(response));
-                updateDisplay(e.message, "confused.png");
-            }
-        },
-        (response) => {
-            console.log(TAG + ": Error on shape request: " + response.status);
-            updateDisplay("" + response.status + ": " + response.error, "confused.png");
-        });
+// Stops a request that timed out
+function abortRequest(requestId) {
+    cordova.plugin.http.abort(requestId, () => {}, () => {});
+}
+
+// Starts a request, unless one is in flight
+function startRequest(kind, url) {
+    Shapes.requests.startRequest(kind, url, sendRequest, abortRequest);
+}
+
+// Shows the request in flight or the last result
+function showState(state) {
+    if (state.busy) {
+        var url = state.busy === "hello" ? HELLO_URL : SHAPE_URL;
+        updateDisplay("Calling " + Shapes.outcome.pathOf(url) + "\u2026", "approov.png");
+    } else if (state.outcome) {
+        var graphic = state.outcome.graphic;
+        var image = ["circle", "square", "triangle", "rectangle", "hello"].indexOf(graphic) >= 0 ?
+            graphic + ".png" : "confused.png";
+        updateDisplay(state.outcome.pill + ": " + state.outcome.title, image);
+    }
 }
 
 // Update the displayed text and image
 function updateDisplay(text, image) {
     if (text != null) {
         var display = document.getElementById("text");
-        display.innerHTML = text;
+        display.textContent = text;
     }
     if (image != null) {
         var display = document.getElementById("image");
