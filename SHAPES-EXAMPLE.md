@@ -91,6 +91,8 @@ The subsequent steps of this guide show you how to provide better protection, ei
 
 ## ADD THE APPROOV PLUGIN DEPENDENCY
 
+If you already added the Approov plugin from this repo at the start, for iOS, skip this section.
+
 In a shell terminal at the `shapes-app` directory, type the following commands:
 
 ```
