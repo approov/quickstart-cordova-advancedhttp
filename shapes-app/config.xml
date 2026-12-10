@@ -15,6 +15,10 @@
     <preference name="deployment-target" value="12.0" />
     <platform name="android">
         <splash src="res/screen/android/screen.png" />
+        <preference name="AndroidPostSplashScreenTheme" value="@style/Theme.Shapes" />
+        <preference name="AndroidWindowSplashScreenBackground" value="@color/shapes_canvas" />
+        <resource-file src="res/android/values/shapes_theme.xml" target="app/src/main/res/values/shapes_theme.xml" />
+        <resource-file src="res/android/values-night/shapes_theme.xml" target="app/src/main/res/values-night/shapes_theme.xml" />
     </platform>
     <platform name="ios">
         <splash src="res/screen/ios/Default@2x~universal~anyany.png" />

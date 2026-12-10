@@ -16,30 +16,53 @@ COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER I
 OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 -->
 
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="msapplication-tap-highlight" content="no" />
-    <meta name="viewport" content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://shapes-cordova-approov-http-plugin.critical.blue data: gap: 'unsafe-inline' https://ssl.gstatic.com; style-src 'self' 'unsafe-inline'; media-src *" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="viewport" content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width, viewport-fit=cover" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: gap: 'unsafe-inline' https://ssl.gstatic.com; style-src 'self' 'unsafe-inline'; media-src *" />
 
+    <link rel="stylesheet" type="text/css" href="css/tokens.css" />
     <link rel="stylesheet" type="text/css" href="css/index.css" />
-    <title>Demo</title>
+    <title>Shapes</title>
 </head>
 
 <body>
-    <div class="app">
-        <h1 id="title">Approov Shapes</h1>
-        <img id="image" src="img/approov.png"/>
-        <p id="text">Tap Hello to start...</p>
-        <input id="helloButton" button type="button" value="Hello"/>
-        <input id="shapeButton" button type="button" value="Shape"/>
-    </div>
+    <main class="sa-screen">
+        <header class="sa-header">
+            <h1 class="sa-title">Shapes</h1>
+            <p class="sa-subtitle">Cordova &middot; Advanced HTTP</p>
+            <div class="sa-prot" id="protection" role="img" hidden>
+                <div class="sa-prot-top" aria-hidden="true">
+                    <span class="sa-prot-label">Protection</span>
+                    <span class="sa-prot-path" id="protection-path"></span>
+                </div>
+                <div class="sa-prot-track" id="protection-track" aria-hidden="true"></div>
+                <p class="sa-prot-note" id="protection-note" aria-hidden="true"></p>
+            </div>
+        </header>
+        <div class="sa-stage sa-stage-captioned" id="stage">
+            <svg id="stage-graphic" viewBox="0 0 160 160" role="img" aria-label="No shape yet">
+                <rect class="sa-outline" x="12" y="12" width="136" height="136" rx="24" />
+            </svg>
+            <p class="sa-stage-caption" id="stage-caption">Tap Get shape to call the API</p>
+        </div>
+        <section class="sa-card" id="card" role="status" aria-live="polite" hidden></section>
+        <div class="sa-actions">
+            <button type="button" class="sa-btn sa-btn-secondary" id="helloButton">Say hello</button>
+            <button type="button" class="sa-btn sa-btn-primary" id="shapeButton">Get shape</button>
+        </div>
+        <div class="sa-toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
     <script type="text/javascript" src="cordova.js"></script>
     <script type="text/javascript" src="js/shapes/outcome.js"></script>
+    <script type="text/javascript" src="js/shapes/protection.js"></script>
     <script type="text/javascript" src="js/shapes/requests.js"></script>
+    <script type="text/javascript" src="js/shapes/screen.js"></script>
     <script type="text/javascript" src="js/index.js"></script>
     <script type="text/javascript">
         initialize();

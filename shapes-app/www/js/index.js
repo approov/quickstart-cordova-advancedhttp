@@ -58,9 +58,13 @@ function onDeviceReady() {
     // UNCOMMENT IF USING APPROOV WITH SECRETS PROTECTION
     //cordova.plugin.http.approovAddSubstitutionHeader("Api-Key", "");
 
-    document.getElementById("helloButton").onclick = () => startRequest("hello", HELLO_URL);
-    document.getElementById("shapeButton").onclick = () => startRequest("shape", SHAPE_URL);
-    Shapes.requests.subscribe(showState);
+    // the screen is in js/shapes: it calls sendRequest for each tap
+    Shapes.screen.start({
+        helloUrl: HELLO_URL,
+        shapesUrl: SHAPE_URL,
+        send: sendRequest,
+        abort: abortRequest
+    });
     console.log(TAG + ": Ready");
 }
 
@@ -73,42 +77,4 @@ function sendRequest(url, done) {
 // Stops a request that timed out
 function abortRequest(requestId) {
     cordova.plugin.http.abort(requestId, () => {}, () => {});
-}
-
-// Starts a request, unless one is in flight
-function startRequest(kind, url) {
-    Shapes.requests.startRequest(kind, url, sendRequest, abortRequest);
-}
-
-// Shows the request in flight or the last result
-function showState(state) {
-    if (state.busy) {
-        var url = state.busy === "hello" ? HELLO_URL : SHAPE_URL;
-        updateDisplay("Calling " + Shapes.outcome.pathOf(url) + "\u2026", "approov.png");
-    } else if (state.outcome) {
-        var graphic = state.outcome.graphic;
-        var image = ["circle", "square", "triangle", "rectangle", "hello"].indexOf(graphic) >= 0 ?
-            graphic + ".png" : "confused.png";
-        updateDisplay(state.outcome.pill + ": " + state.outcome.title, image);
-    }
-}
-
-// Update the displayed text and image
-function updateDisplay(text, image) {
-    if (text != null) {
-        var display = document.getElementById("text");
-        display.textContent = text;
-    }
-    if (image != null) {
-        var display = document.getElementById("image");
-        if (image == "") {
-            display.src = ""
-        } else {
-            var newImage = new Image;
-            newImage.onload = function () {
-                display.src = this.src;
-            }
-            newImage.src = "img/" + image;
-        }
-    }
 }
