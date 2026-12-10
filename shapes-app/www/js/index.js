@@ -15,7 +15,7 @@
  * OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-var HELLO_URL = "https://shapes.approov.io/v1/hello";
+var HELLO_URL = "https://shapes.approov.io/hello";
 
 // COMMENT THE LINE BELOW IF USING APPROOV WITH API PROTECTION
 var SHAPE_URL = "https://shapes.approov.io/v1/shapes";
@@ -31,6 +31,15 @@ var API_KEY = "yXClypapWNHIifHUWmBIyPFAm";
 
 // Tag for logging
 var TAG = "CordovaApproovShapes";
+
+// Sent on every request, so the Shapes API can count each quickstart
+var QUICKSTART_ID = "quickstart-cordova-advancedhttp";
+
+// The headers for both requests. Hello does not need the API key to pass, but
+// the API uses it to count the first step of the quickstart.
+function requestHeaders() {
+    return {"Api-Key": API_KEY, "X-Approov-Quickstart": QUICKSTART_ID};
+}
 
 // Main initialization for the app
 function initialize() {
@@ -58,17 +67,11 @@ function onDeviceReady() {
 function requestHello() {
     console.log(TAG + ": Hello button pressed. Attempting to get a hello response from the Approov shapes server...");
     updateDisplay("Checking connectivity...", "approov.png");
-    cordova.plugin.http.get(HELLO_URL, {}, {},
+    cordova.plugin.http.get(HELLO_URL, {}, requestHeaders(),
         (response) => {
-            try {
-                var hello = JSON.parse(response.data).text;
-                console.log(TAG + ": Received a hello response from the Approov shapes server: " + hello);
-                updateDisplay("200: OK", "hello.png");
-            } catch(e) {
-                console.error(TAG + ": Malformed hello response, error: " + e.message);
-                console.error(TAG + ": in: " + JSON.stringify(response));
-                updateDisplay(e.message, "confused.png");
-            }
+            // the hello response is plain text: any 2xx means the app reached the API
+            console.log(TAG + ": Received a hello response from the Approov shapes server: " + response.status);
+            updateDisplay(response.status + ": Connected", "hello.png");
         },
         (response) => {
             console.log(TAG + ": Error on hello request: " + response.status);
@@ -80,7 +83,7 @@ function requestHello() {
 function requestShape() {
     console.log(TAG + ": Shape button pressed. Attempting to get a shape response from the Approov shapes server...");
     updateDisplay("Checking app authenticity...", "approov.png");
-    cordova.plugin.http.get(SHAPE_URL, {}, {"Api-Key": API_KEY},
+    cordova.plugin.http.get(SHAPE_URL, {}, requestHeaders(),
         (response) => {
             try {
                 var shape = JSON.parse(response.data).shape.toLowerCase();
