@@ -26,9 +26,9 @@ Next add the Approov capable version of the advanced HTTP plugin:
 cordova plugin add @approov/cordova-plugin-advanced-http
 ```
 
-This installs the Approov capable plugin from [npm](https://www.npmjs.com/). The plugin provides exactly the same interface but with some additional methods to control the Approov integration.
+This installs the Approov capable plugin from [npm](https://www.npmjs.com/). The plugin provides exactly the same interface but with some additional methods to control the Approov integration. Thus there is no need to change the API request in your app. If Approov is not initialized then these are performed as normal without attempting to add any Approov capabilities.
 
-The plugin source in this repo, in [`plugins/approov-advanced-http`](https://github.com/approov/quickstart-cordova-advancedhttp/tree/master/plugins/approov-advanced-http), uses Approov SDK 3.7.0 and builds with Xcode 27 and cordova-ios 8. The npm version 3.2.2 uses an older SDK. To use the plugin from this repo, add it by its path, for example `cordova plugin add <path-to-this-repo>/plugins/approov-advanced-http`. Thus there is no need to change the API request in your app. If Approov is not initialized then these are performed as normal without attempting to add any Approov capabilities.
+The plugin source in this repo, in [`plugins/approov-advanced-http`](https://github.com/approov/quickstart-cordova-advancedhttp/tree/master/plugins/approov-advanced-http), uses Approov SDK 3.7.0 and builds with Xcode 27 and cordova-ios 8. The npm version 3.2.2 uses an older SDK. To use the plugin from this repo, add it by its path, for example `cordova plugin add <path-to-this-repo>/plugins/approov-advanced-http`.
 
 Please [read this](https://approov.io/docs/latest/approov-usage-documentation/#targeting-android-11-and-above) section of the reference documentation if targeting Android 11 (API level 30) or above.
 
