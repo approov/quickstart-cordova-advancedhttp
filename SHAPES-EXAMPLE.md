@@ -5,12 +5,12 @@ This quickstart is written specifically for Android and iOS apps that are implem
 ## WHAT YOU WILL NEED
 * Access to a trial or paid Approov account
 * The `approov` command line tool [installed](https://approov.io/docs/latest/approov-installation/) with access to your account
-* [Android Studio](https://developer.android.com/studio) installed (version Hedgehog 2023.1.1 is used in this guide) if you will build the Android app. Note that the `ANDROID_HOME` value must be properly defined to allow the plugin to be built. Note that if you are using Java SDK 17 or later you may experience a compatibility issue with Gradle. In this case you may need to reference an earlier JDK in your `gradle.properties` file as discussed [here](https://stackoverflow.com/questions/70598676/unsupported-class-file-major-version-61-cordova-mac).
-* [Android SDK Build Tools](https://developer.android.com/tools) version 33.0.2.
-* [Gradle Build Tool](https://gradle.org/install/) installed if you are using Android (7.4.2 was used in this guide)
-* [Xcode](https://developer.apple.com/xcode/) installed (version 15.1 is used in this guide) to build iOS version of application
+* The [Cordova CLI](https://cordova.apache.org/docs/en/latest/guide/cli/) (13.0.0 is used in this guide) and [Node.js](https://nodejs.org)
+* [Android Studio](https://developer.android.com/studio) installed (version 2026.2 is used in this guide) if you will build the Android app, with the Android SDK Platform 34 and [Android SDK Build Tools](https://developer.android.com/tools) 34.0.0. The `ANDROID_HOME` value must be set to the Android SDK folder. Use JDK 17 or later (JDK 21 is used in this guide).
+* [Gradle Build Tool](https://gradle.org/install/) on your `PATH` if you are using Android. Cordova uses it once to create the Gradle wrapper (8.13 was used in this guide)
+* [Xcode](https://developer.apple.com/xcode/) installed (version 27.2 is used in this guide) to build iOS version of application
 * [iOS Deploy](https://www.npmjs.com/package/ios-deploy) must be installed if intend to run on iOS devices
-* [Cocoapods](https://cocoapods.org) installed to support iOS building (1.11.3 used in this guide)
+* [Cocoapods](https://cocoapods.org) installed to support iOS building (1.16.2 used in this guide)
 * An iOS device or simulator if you  are using the iOS platform
 * An Android device or emulator if you are using the Android platform
 * The content of this repo
@@ -19,17 +19,19 @@ This quickstart is written specifically for Android and iOS apps that are implem
 
 The app is initially setup to run the standard [`Cordova Advanced HTTP networking plugin`](https://www.npmjs.com/package/cordova-plugin-advanced-http).
 
-Firstly, we need to add the platforms and the standard plugin. Open a shell terminal at the `cordova-advanced-http/shapes-app` directory and type the following:
+Firstly, we need to add the platforms and the standard plugin. Open a shell terminal at the `shapes-app` directory and type the following:
 
 ```
-cordova platform add android@12.0.0
+cordova platform add android@13.0.0
 ```
 ```
-cordova platform add ios@7.0.1
+cordova platform add ios@8.2.0
 ```
 ```
 cordova plugin add cordova-plugin-advanced-http
 ```
+
+> **NOTE:** With Xcode 27, version 3.3.1 of the standard plugin does not compile for iOS (`do not include netinet6/in6.h directly`). If you build for iOS, add the Approov plugin from this repo instead, as shown in [Add the Approov plugin dependency](#add-the-approov-plugin-dependency). It sends requests exactly like the standard plugin until you initialize Approov.
 
 Now we need to build and run the Cordova Shapes App. Type the following command for Android:
 
@@ -39,10 +41,10 @@ cordova run android
 
 This builds the app for Android and runs it on a connected device.
 
-Running an iOS app on a device requires code signing. Open the Xcode project located in `cordova-advanced-http/shapes-app/platforms/ios/CordovaApproovShapes.xcworkspace`:
+Running an iOS app on a device requires code signing. Open the Xcode project located in `shapes-app/platforms/ios/App.xcworkspace`:
 
 ```
-open platforms/ios/CordovaApproovShapes.xcworkspace
+open platforms/ios/App.xcworkspace
 ```
 
 Select your code signing team in the `Signing & Capabilities` section of the project. Also ensure you modify the app's `Bundle Identifier` so it contains a unique string (you can simply append your company name). This is to avoid Apple rejecting a duplicate `Bundle Identifier` when code signing is performed. Then return to the shell and enter:
@@ -51,40 +53,54 @@ Select your code signing team in the `Signing & Capabilities` section of the pro
 cordova run ios
 ```
 
-You should now be able to use the app to say hello and get shapes. You will see two buttons:
+> **NOTE:** Xcode 27 only builds for iOS 15 and later, but the app (iOS 13) and the Approov SDK pod (iOS 12) ask for earlier versions. With Xcode 27, add a build flag: `cordova run ios --buildFlag="IPHONEOS_DEPLOYMENT_TARGET=15.0"`.
+
+You should now be able to use the app to say hello and get shapes. You will see this:
 
 <p>
-    <img src="readme-images/cordova-shapes-app-start.png" width="256" title="Shapes App">
+    <img src="readme-images/shapes-app-idle.png" width="256" title="Shapes App">
 </p>
 
-Click on the `Say Hello` button and you should see this:
+The `Protection` meter at the top shows which checks the shapes request faces. The app reads it from the path of `SHAPE_URL` in `shapes-app/www/js/index.js`, so it changes as you follow this guide. Right now the request only carries an API key.
 
-<a>
-    <img src="readme-images/cordova-shapes-app-okay.png" width="256" title="Shapes App Good">
-</a>
+Tap the `Say hello` button and you should see this:
 
-This checks the connectivity by connecting to the endpoint `https://shapes.approov.io/v1/hello`. Now press the `Get Shape` button and you will see this (or a different shape):
+<p>
+    <img src="readme-images/shapes-app-hello.png" width="256" title="Shapes App Good">
+</p>
 
-<a>
-    <img src="readme-images/cordova-shape-triangle.png" width="256" title="Triangle">
-</a>
+This checks the connectivity by connecting to the endpoint `https://shapes.approov.io/hello`. Now tap the `Get shape` button and you will see this (or a different shape):
+
+<p>
+    <img src="readme-images/shapes-app-v1.png" width="256" title="Shape">
+</p>
 
 This contacts `https://shapes.approov.io/v1/shapes` to get the name of a random shape. This endpoint is protected with an API key that is built into the code, and therefore can be easily extracted from the app.
+
+The card under the shape shows the status code, the shape and the API's own text. When the API rejects a request, the card shows its reason and what to check. Each request also sends the header `X-Approov-Quickstart: quickstart-cordova-advancedhttp`, so Approov can see which quickstart is in use, and writes one line to the log, for example:
+
+```
+Shapes GET /v1/shapes 200 - 0f0fcf57-d0cd-4841-854e-a07f2cdab7d5
+```
+
+The last part is the request ID. If you contact Approov support about a failed request, send this line. On Android it is in `logcat`; on iOS it is in the Xcode console.
+
+The screen itself is in `shapes-app/www/js/shapes`. You do not need to change it to follow this guide: all the Approov changes are in `shapes-app/www/js/index.js`.
 
 The subsequent steps of this guide show you how to provide better protection, either using an Approov Token or by migrating the API key to become an Approov managed secret.
 
 ## ADD THE APPROOV PLUGIN DEPENDENCY
 
-In a shell terminal at the `cordova-advanced-http/shapes-app` directory, type the following commands:
+In a shell terminal at the `shapes-app` directory, type the following commands:
 
 ```
 cordova plugin remove cordova-plugin-advanced-http
 ```
 ```
-cordova plugin add @approov/cordova-plugin-advanced-http
+cordova plugin add ../plugins/approov-advanced-http
 ```
 
-This removes the standard plugin and installs the Approov capable plugin from [npm](https://www.npmjs.com/).
+This removes the standard plugin and installs the Approov capable plugin from the `plugins/approov-advanced-http` folder of this repo. It uses Approov SDK 3.7.0 on Android and iOS. The plugin on [npm](https://www.npmjs.com/package/@approov/cordova-plugin-advanced-http), version 3.2.2, still uses an older SDK and does not build for iOS with Xcode 27.
 
 ## ENSURE THE SHAPES API IS ADDED
 
@@ -98,7 +114,7 @@ Note that any Approov tokens for this domain will be automatically signed with t
 
 ## MODIFY THE APP TO USE APPROOV
 
-Uncomment the three lines of Approov initialization code in `cordova-advanced-http/shapes-app/www/js/index.js`:
+Uncomment the three lines of Approov initialization code in `shapes-app/www/js/index.js`:
 
 ```Javascript
 cordova.plugin.http.approovInitialize("<enter-your-config-string-here>",
@@ -112,7 +128,7 @@ You should also change the Shapes endpoint the app is using by uncommenting the 
 var SHAPE_URL = "https://shapes.approov.io/v3/shapes";
 ```
 
-Remember to comment out the previous definition of `SHAPE_URL`.
+Remember to comment out the previous definition of `SHAPE_URL`. The `Protection` meter now shows the API key and Approov checks.
 
 ## ADD YOUR SIGNING CERTIFICATE TO APPROOV
 
@@ -160,17 +176,25 @@ For iOS:
 cordova run ios
 ```
 
-Press the `Get Shape` button. You should now see this (or another shape):
+Tap the `Get shape` button. You should now see this (or another shape):
 
-<a>
-    <img src="readme-images/cordova-shape-rectangle.png" width="256" title="Rectangle">
-</a>
+<p>
+    <img src="readme-images/shapes-app-approoved.png" width="256" title="Shape with Approov">
+</p>
 
 This means that the app is obtaining a validly signed Approov token to present to the shapes endpoint.
 
 > **NOTE:** Running the app on an Android emulator or iOS simulator will not provide valid Approov tokens. You will need to ensure it always passes on your the device (see below).
 
 ## WHAT IF I DON'T GET SHAPES
+
+If the API rejects the request, the card says why. For example, a request that reaches `/v3/shapes` without an Approov token looks like this:
+
+<p>
+    <img src="readme-images/shapes-app-v3-rejected.png" width="256" title="Request rejected">
+</p>
+
+If the card says `Not sent`, the Approov plugin stopped the request before it left the device, and the card says why: the device failed Approov's checks (with an ARC to send to Approov support), Approov could not reach its service, or the connection failed the pinning check. Each request gives up after 15 seconds and shows `No response`.
 
 If you don't get a valid shape then there are some things you can try. Remember this may be because the device you are using has some characteristics that cause rejection for the currently set [Security Policy](https://approov.io/docs/latest/approov-usage-documentation/#security-policies) on your account:
 
@@ -185,7 +209,7 @@ If you don't get a valid shape then there are some things you can try. Remember 
 
 This section provides an illustration of an alternative option for Approov protection if you are not able to modify the backend to add an Approov Token check.
 
-Firstly, revert any previous change to `cordova-advanced-http/shapes-app/www/js/index.js` for `SHAPE_URL` so that it uses `https://shapes.approov.io/v1/shapes/`, which simply checks for an API key.
+Firstly, revert any previous change to `shapes-app/www/js/index.js` for `SHAPE_URL` so that it uses `https://shapes.approov.io/v1/shapes`, which simply checks for an API key.
 
 The `API_KEY` should also be changed to `shapes_api_key_placeholder`, removing the actual API key out of the code.
 
@@ -203,10 +227,6 @@ approov secstrings -addKey shapes_api_key_placeholder -predefinedValue yXClypapW
 
 > Note that this command requires an [admin role](https://approov.io/docs/latest/approov-usage-documentation/#account-access-roles).
 
-Build and run the app again and press the `Get Shape` button. You should now see this (or another shape):
-
-<a>
-    <img src="readme-images/cordova-shape-square.png" width="256" title="Square">
-</a>
+Build and run the app again and tap the `Get shape` button. You should now see a shape, with `(api key protected)` in the card, as in the first step. The `Protection` meter shows the API key check, because the API only checks the key on `/v1/shapes`.
 
 This means that the app is able to access the API key, even though it is no longer embedded in the app configuration, and provide it to the shapes request.
