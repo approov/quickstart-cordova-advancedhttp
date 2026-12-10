@@ -11,7 +11,7 @@
     <preference name="Orientation" value="portrait" />
     <!-- no splash screen beyond the one the platform shows at launch -->
     <preference name="SplashScreenDelay" value="0" />
-    <preference name="deployment-target" value="12.0" />
+    <preference name="deployment-target" value="13.0" />
     <platform name="android">
         <!-- app icon: adaptive with a monochrome layer, round icon, and PNGs for Android 7 and older -->
         <icon density="mdpi" src="res/icon/android/mipmap-mdpi/ic_launcher.png" background="@color/ic_launcher_background" foreground="res/icon/android/mipmap-mdpi/ic_launcher_foreground.png" monochrome="res/icon/android/mipmap-mdpi/ic_launcher_monochrome.png" />
