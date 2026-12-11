@@ -17,17 +17,11 @@
 
 var HELLO_URL = "https://shapes.approov.io/hello";
 
-// COMMENT THE LINE BELOW IF USING APPROOV WITH API PROTECTION
+// STEP 7: change v1 to v3. STEP 8: change back to v1.
 var SHAPE_URL = "https://shapes.approov.io/v1/shapes";
 
-// UNCOMMENT THE LINE BELOW IF USING APPROOV WITH API PROTECTION
-//var SHAPE_URL = "https://shapes.approov.io/v3/shapes";
-
-// COMMENT THE LINE BELOW IF USING APPROOV WITH SECRETS PROTECTION
+// STEP 8: replace the API key with shapes_api_key_placeholder
 var API_KEY = "yXClypapWNHIifHUWmBIyPFAm";
-
-// UNCOMMENT THE LINE BELOW IF USING APPROOV WITH SECRETS PROTECTION
-//var API_KEY = "shapes_api_key_placeholder";
 
 // Tag for logging
 var TAG = "CordovaApproovShapes";
@@ -48,14 +42,14 @@ function initialize() {
 
 // Setup when the Cordova environment is fully loaded
 function onDeviceReady() {
-    // UNCOMMENT THE LINES BELOW TO ADD APPROOV
-    /*cordova.plugin.http.approovInitialize("<enter-your-config-string-here>",
-        () => {},
-        (err) => {
-            console.log(TAG + ": Approov initialization error: " + err.message);
-        });*/
+    // *** STEP 5: UNCOMMENT THE LINES BELOW AND ADD YOUR CONFIG STRING ***
+    //cordova.plugin.http.approovInitialize("<enter-your-config-string-here>",
+    //    () => {},
+    //    (err) => {
+    //        console.log(TAG + ": Approov initialization error: " + err.message);
+    //    });
 
-    // UNCOMMENT IF USING APPROOV WITH SECRETS PROTECTION
+    // *** STEP 8: UNCOMMENT THE LINE BELOW TO PROTECT THE API KEY ***
     //cordova.plugin.http.approovAddSubstitutionHeader("Api-Key", "");
 
     // the screen is in js/shapes: it calls sendRequest for each tap
