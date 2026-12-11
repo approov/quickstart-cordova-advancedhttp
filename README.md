@@ -91,6 +91,8 @@ In `shapes-app/config.xml`, change `id` in `<widget id="io.approov.demo.shapes.h
 
 Open `platforms/ios/App.xcworkspace` in Xcode and pick your team in **Signing & Capabilities**. Then run `cordova run ios --device --buildFlag="IPHONEOS_DEPLOYMENT_TARGET=15.0"`.
 
+On an iPhone X or older, Cordova installs the app with ios-deploy. Install it first with `npm install -g ios-deploy`. Newer iPhones don't need it.
+
 Xcode 27 builds only for iOS 15 and later. The build flag raises the app and the Approov SDK pod, which ask for earlier versions.
 </details>
 
