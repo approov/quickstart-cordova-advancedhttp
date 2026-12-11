@@ -106,14 +106,14 @@ Xcode 27 builds only for iOS 15 and later. The build flag raises the app and the
 
 ### Swap in the Approov plugin
 
-In the `shapes-app` folder, remove the standard plugin and add the Approov plugin from this repo:
+If you added the Approov plugin in step 1, go on to step 3.
+
+Otherwise, in the `shapes-app` folder, remove the standard plugin and add the Approov plugin from this repo:
 
 ```sh
 cordova plugin remove cordova-plugin-advanced-http
 cordova plugin add ../plugins/approov-advanced-http
 ```
-
-If you added the Approov plugin in step 1, go on to step 3.
 
 <details>
 <summary>Why there is no code change</summary>
