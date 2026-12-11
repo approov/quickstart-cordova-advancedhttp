@@ -52,9 +52,10 @@ cordova plugin add cordova-plugin-advanced-http
 cordova run android
 ```
 
-**iOS:** the standard plugin does not build with Xcode 27, so add the Approov plugin now. It sends requests like the standard plugin until you start Approov in step 5. Skip step 2 later.
+**iOS:** the standard plugin does not build with Xcode 27. Add the Approov plugin instead of the standard one. Until you start Approov in step 5, it sends requests just like the standard plugin. If you build for both platforms, use the Approov plugin for both.
 
 ```sh
+cd quickstart-cordova-advancedhttp/shapes-app
 cordova platform add ios@8.2.0
 cordova plugin add ../plugins/approov-advanced-http
 cordova run ios --emulator --buildFlag="IPHONEOS_DEPLOYMENT_TARGET=15.0"
@@ -104,7 +105,7 @@ cordova plugin remove cordova-plugin-advanced-http
 cordova plugin add ../plugins/approov-advanced-http
 ```
 
-If you run on iOS, you did this in step 1. Go on to step 3.
+If you added the Approov plugin in step 1, go on to step 3.
 
 <details>
 <summary>Why there is no code change</summary>
