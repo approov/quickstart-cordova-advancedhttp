@@ -333,7 +333,14 @@ The card under the shape says what went wrong. Tap the copy button to copy the r
 
 The Shapes API did the server side for you. For your own app:
 
-1. Add Approov as in steps 2 and 5: swap in the Approov plugin and initialize it in `onDeviceReady`. [REFERENCE.md](REFERENCE.md) lists every Approov method, and [API-PROTECTION.md](API-PROTECTION.md) has more options, such as the token header and prefetching.
+1. Add Approov as in steps 2 and 5. In your app's folder, swap in the Approov plugin from your copy of this repo:
+
+   ```sh
+   cordova plugin remove cordova-plugin-advanced-http
+   cordova plugin add <path-to-this-repo>/plugins/approov-advanced-http
+   ```
+
+   Use this repo's plugin, not the one on npm: `@approov/cordova-plugin-advanced-http` 3.2.2 has an older Approov SDK. Then initialize Approov in `onDeviceReady`. [REFERENCE.md](REFERENCE.md) lists every Approov method, and [API-PROTECTION.md](API-PROTECTION.md) has more options, such as the token header and prefetching.
 2. [Check Approov tokens on your backend](https://docs.approov.io/getting-started/integrate-backend/). Until your backend checks them, your API is not protected.
 3. [Register your release signing certificate](https://docs.approov.io/getting-started/add-app-signing-certificates/).
 4. [Go live](https://docs.approov.io/getting-started/go-live/): monitor first, then reject requests without a valid token.
