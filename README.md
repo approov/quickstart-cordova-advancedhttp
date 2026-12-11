@@ -124,7 +124,7 @@ cordova plugin add ../plugins/approov-advanced-http
 
 The Approov plugin has the same interface as `cordova-plugin-advanced-http`, so every `cordova.plugin.http` call stays as it is. The two plugins can't be in one app at the same time. The Approov plugin adds Approov to a request only after you start Approov, and only for the domains you add in step 3.
 
-The plugin on npm, `@approov/cordova-plugin-advanced-http` 3.2.2, uses an older Approov SDK and does not build for iOS with Xcode 27. The plugin in this repo uses SDK 3.7.0.
+The plugin on npm, `@approov/cordova-plugin-advanced-http` 3.2.2, uses an older Approov SDK and does not build for iOS with Xcode 27. The plugin in this repo has the same name and version, so `cordova plugin ls` shows `@approov/cordova-plugin-advanced-http 3.2.2` for it too, but it has Approov SDK 3.7.0.
 </details>
 
 <picture>
@@ -344,7 +344,7 @@ The Shapes API did the server side for you. For your own app:
    cordova plugin add <path-to-this-repo>/plugins/approov-advanced-http
    ```
 
-   Use this repo's plugin, not the one on npm: `@approov/cordova-plugin-advanced-http` 3.2.2 has an older Approov SDK. Then initialize Approov in `onDeviceReady`. [REFERENCE.md](REFERENCE.md) lists every Approov method, and [API-PROTECTION.md](API-PROTECTION.md) has more options, such as the token header and prefetching.
+   Use this repo's plugin, not the one on npm: `@approov/cordova-plugin-advanced-http` 3.2.2 has an older Approov SDK. This repo's plugin also shows version 3.2.2 in `cordova plugin ls`, but it has Approov SDK 3.7.0. Then initialize Approov in `onDeviceReady`. [REFERENCE.md](REFERENCE.md) lists every Approov method, and [API-PROTECTION.md](API-PROTECTION.md) has more options, such as the token header and prefetching.
 2. [Check Approov tokens on your backend](https://docs.approov.io/getting-started/integrate-backend/). Until your backend checks them, your API is not protected.
 3. [Register your release signing certificate](https://docs.approov.io/getting-started/add-app-signing-certificates/).
 4. [Go live](https://docs.approov.io/getting-started/go-live/): monitor first, then reject requests without a valid token.
