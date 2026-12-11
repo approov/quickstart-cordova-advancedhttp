@@ -87,7 +87,9 @@ The meter at the top shows what the API checks. Right now it checks only an API 
 <details>
 <summary>Running on an iPhone</summary>
 
-Open `platforms/ios/App.xcworkspace` in Xcode. In **Signing & Capabilities**, pick your team and change the bundle identifier to one of your own. Then run `cordova run ios --device --buildFlag="IPHONEOS_DEPLOYMENT_TARGET=15.0"`.
+In `shapes-app/config.xml`, change `id` in `<widget id="io.approov.demo.shapes.http.cordova">` to a bundle identifier of your own. Change it there, not in Xcode: each `cordova run ios` writes the bundle identifier from `config.xml` into the Xcode project again.
+
+Open `platforms/ios/App.xcworkspace` in Xcode and pick your team in **Signing & Capabilities**. Then run `cordova run ios --device --buildFlag="IPHONEOS_DEPLOYMENT_TARGET=15.0"`.
 
 Xcode 27 builds only for iOS 15 and later. The build flag raises the app and the Approov SDK pod, which ask for earlier versions.
 </details>
