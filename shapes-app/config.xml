@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget id="io.approov.demo.shapes.http.cordova" version="3.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:gap="http://phonegap.com/ns/1.0">
-    <name>CordovaApproovShapes</name>
+<widget id="io.approov.demo.shapes.http.cordova" version="3.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:gap="http://phonegap.com/ns/1.0" xmlns:android="http://schemas.android.com/apk/res/android">
+    <name>Shapes</name>
     <description>
         A simple shapes app to demonstrate the Approov Advanced HTTP Cordova-plugin
     </description>
@@ -8,16 +8,37 @@
         Approov Team
     </author>
     <content src="index.html" />
-    <icon src="res/icon.png" />
     <preference name="Orientation" value="portrait" />
-    <preference name="SplashScreenDelay" value="5000" />
-    <preference name="SplashMaintainAspectRatio" value="true" />
-    <preference name="deployment-target" value="12.0" />
+    <!-- no splash screen beyond the one the platform shows at launch -->
+    <preference name="SplashScreenDelay" value="0" />
+    <preference name="deployment-target" value="13.0" />
     <platform name="android">
-        <splash src="res/screen/android/screen.png" />
+        <!-- app icon: adaptive with a monochrome layer, round icon, and PNGs for Android 7 and older -->
+        <icon density="mdpi" src="res/icon/android/mipmap-mdpi/ic_launcher.png" background="@color/ic_launcher_background" foreground="res/icon/android/mipmap-mdpi/ic_launcher_foreground.png" monochrome="res/icon/android/mipmap-mdpi/ic_launcher_monochrome.png" />
+        <icon density="hdpi" src="res/icon/android/mipmap-hdpi/ic_launcher.png" background="@color/ic_launcher_background" foreground="res/icon/android/mipmap-hdpi/ic_launcher_foreground.png" monochrome="res/icon/android/mipmap-hdpi/ic_launcher_monochrome.png" />
+        <icon density="xhdpi" src="res/icon/android/mipmap-xhdpi/ic_launcher.png" background="@color/ic_launcher_background" foreground="res/icon/android/mipmap-xhdpi/ic_launcher_foreground.png" monochrome="res/icon/android/mipmap-xhdpi/ic_launcher_monochrome.png" />
+        <icon density="xxhdpi" src="res/icon/android/mipmap-xxhdpi/ic_launcher.png" background="@color/ic_launcher_background" foreground="res/icon/android/mipmap-xxhdpi/ic_launcher_foreground.png" monochrome="res/icon/android/mipmap-xxhdpi/ic_launcher_monochrome.png" />
+        <icon density="xxxhdpi" src="res/icon/android/mipmap-xxxhdpi/ic_launcher.png" background="@color/ic_launcher_background" foreground="res/icon/android/mipmap-xxxhdpi/ic_launcher_foreground.png" monochrome="res/icon/android/mipmap-xxxhdpi/ic_launcher_monochrome.png" />
+        <resource-file src="res/icon/android/values/ic_launcher_background.xml" target="app/src/main/res/values/ic_launcher_background.xml" />
+        <resource-file src="res/icon/android/mipmap-anydpi-v26/ic_launcher_round.xml" target="app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml" />
+        <resource-file src="res/icon/android/mipmap-mdpi/ic_launcher_round.png" target="app/src/main/res/mipmap-mdpi/ic_launcher_round.png" />
+        <resource-file src="res/icon/android/mipmap-hdpi/ic_launcher_round.png" target="app/src/main/res/mipmap-hdpi/ic_launcher_round.png" />
+        <resource-file src="res/icon/android/mipmap-xhdpi/ic_launcher_round.png" target="app/src/main/res/mipmap-xhdpi/ic_launcher_round.png" />
+        <resource-file src="res/icon/android/mipmap-xxhdpi/ic_launcher_round.png" target="app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png" />
+        <resource-file src="res/icon/android/mipmap-xxxhdpi/ic_launcher_round.png" target="app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png" />
+        <edit-config file="app/src/main/AndroidManifest.xml" target="/manifest/application" mode="merge">
+            <application android:roundIcon="@mipmap/ic_launcher_round" />
+        </edit-config>
+        <preference name="AndroidWindowSplashScreenAnimatedIcon" value="res/icon/android/mipmap-xxxhdpi/ic_launcher_foreground.png" />
+        <preference name="AndroidWindowSplashScreenIconBackgroundColor" value="#16161A" />
+        <preference name="AndroidPostSplashScreenTheme" value="@style/Theme.Shapes" />
+        <preference name="AndroidWindowSplashScreenBackground" value="@color/shapes_canvas" />
+        <resource-file src="res/android/values/shapes_theme.xml" target="app/src/main/res/values/shapes_theme.xml" />
+        <resource-file src="res/android/values-night/shapes_theme.xml" target="app/src/main/res/values-night/shapes_theme.xml" />
     </platform>
     <platform name="ios">
-        <splash src="res/screen/ios/Default@2x~universal~anyany.png" />
+        <!-- app icon: one 1024 image each for any, dark and tinted -->
+        <icon src="res/icon/ios/AppIcon-1024.png" foreground="res/icon/ios/AppIcon-dark-1024.png" monochrome="res/icon/ios/AppIcon-tinted-1024.png" width="1024" height="1024" />
     </platform>
     <access origin="*" />
     <allow-intent href="http://*/*" />

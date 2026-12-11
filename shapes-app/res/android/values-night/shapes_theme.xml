@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark mode values for the theme in values/shapes_theme.xml -->
+<resources>
+    <color name="shapes_canvas">#111114</color>
+    <bool name="shapes_light_bars">false</bool>
+</resources>

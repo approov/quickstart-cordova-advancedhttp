@@ -8,7 +8,7 @@ This page provides all the steps for integrating Approov into your app. Addition
 
 To follow this guide you should have received an onboarding email for a trial or paid Approov account.
 
-Note that the minimum OS requirement for iOS is 12 and for Android the minimum SDK version is 21 (Android 5.0). You cannot use Approov in apps that need to support OS versions older than this.
+Note that the minimum OS requirement for iOS is 12 and for Android the minimum SDK version is 23 (Android 6.0), as required by Approov SDK 3.7.0. You cannot use Approov in apps that need to support OS versions older than this.
 
 ## ADDING THE APPROOV PLUGIN
 
@@ -27,6 +27,8 @@ cordova plugin add @approov/cordova-plugin-advanced-http
 ```
 
 This installs the Approov capable plugin from [npm](https://www.npmjs.com/). The plugin provides exactly the same interface but with some additional methods to control the Approov integration. Thus there is no need to change the API request in your app. If Approov is not initialized then these are performed as normal without attempting to add any Approov capabilities.
+
+The plugin source in this repo, in [`plugins/approov-advanced-http`](https://github.com/approov/quickstart-cordova-advancedhttp/tree/master/plugins/approov-advanced-http), uses Approov SDK 3.7.0 and builds with Xcode 27 and cordova-ios 8. The npm version 3.2.2 uses an older SDK. To use the plugin from this repo, add it by its path, for example `cordova plugin add <path-to-this-repo>/plugins/approov-advanced-http`.
 
 Please [read this](https://approov.io/docs/latest/approov-usage-documentation/#targeting-android-11-and-above) section of the reference documentation if targeting Android 11 (API level 30) or above.
 

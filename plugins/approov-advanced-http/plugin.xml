@@ -64,7 +64,7 @@
       <config>
       </config>
       <pods use-frameworks="true">
-        <pod name="approov-ios-sdk" options="'3.5.3'" />
+        <pod name="approov-ios-sdk" git="https://github.com/approov/approov-ios-sdk.git" tag="3.7.0" />
       </pods>
     </podspec>
   </platform>

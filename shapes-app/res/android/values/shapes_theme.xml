@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app theme after the splash screen: the canvas colour behind the web view
+     and the system bars, so light and dark mode never flash white. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <color name="shapes_canvas">#FAF9F6</color>
+    <bool name="shapes_light_bars">true</bool>
+
+    <style name="Theme.Shapes" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/shapes_canvas</item>
+        <item name="android:statusBarColor">@color/shapes_canvas</item>
+        <item name="android:navigationBarColor">@color/shapes_canvas</item>
+        <item name="android:windowLightStatusBar">@bool/shapes_light_bars</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/shapes_light_bars</item>
+    </style>
+</resources>

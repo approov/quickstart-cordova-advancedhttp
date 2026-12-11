@@ -15,7 +15,7 @@
  * OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-var HELLO_URL = "https://shapes.approov.io/v1/hello";
+var HELLO_URL = "https://shapes.approov.io/hello";
 
 // COMMENT THE LINE BELOW IF USING APPROOV WITH API PROTECTION
 var SHAPE_URL = "https://shapes.approov.io/v1/shapes";
@@ -31,6 +31,15 @@ var API_KEY = "yXClypapWNHIifHUWmBIyPFAm";
 
 // Tag for logging
 var TAG = "CordovaApproovShapes";
+
+// Sent on every request, so the Shapes API can count each quickstart
+var QUICKSTART_ID = "quickstart-cordova-advancedhttp";
+
+// The headers for both requests. Hello does not need the API key to pass, but
+// the API uses it to count the first step of the quickstart.
+function requestHeaders() {
+    return {"Api-Key": API_KEY, "X-Approov-Quickstart": QUICKSTART_ID};
+}
 
 // Main initialization for the app
 function initialize() {
@@ -49,71 +58,23 @@ function onDeviceReady() {
     // UNCOMMENT IF USING APPROOV WITH SECRETS PROTECTION
     //cordova.plugin.http.approovAddSubstitutionHeader("Api-Key", "");
 
-    document.getElementById("helloButton").onclick = requestHello;
-    document.getElementById("shapeButton").onclick = requestShape;
+    // the screen is in js/shapes: it calls sendRequest for each tap
+    Shapes.screen.start({
+        helloUrl: HELLO_URL,
+        shapesUrl: SHAPE_URL,
+        send: sendRequest,
+        abort: abortRequest
+    });
     console.log(TAG + ": Ready");
 }
 
-// Check connectivity
-function requestHello() {
-    console.log(TAG + ": Hello button pressed. Attempting to get a hello response from the Approov shapes server...");
-    updateDisplay("Checking connectivity...", "approov.png");
-    cordova.plugin.http.get(HELLO_URL, {}, {},
-        (response) => {
-            try {
-                var hello = JSON.parse(response.data).text;
-                console.log(TAG + ": Received a hello response from the Approov shapes server: " + hello);
-                updateDisplay("200: OK", "hello.png");
-            } catch(e) {
-                console.error(TAG + ": Malformed hello response, error: " + e.message);
-                console.error(TAG + ": in: " + JSON.stringify(response));
-                updateDisplay(e.message, "confused.png");
-            }
-        },
-        (response) => {
-            console.log(TAG + ": Error on hello request: " + response.status);
-            updateDisplay("" + response.status + ": " + response.error, "confused.png");
-        });
+// Sends one GET request with the Advanced HTTP plugin. done gets what the
+// plugin passes to its success or failure callback. Returns the request ID.
+function sendRequest(url, done) {
+    return cordova.plugin.http.get(url, {}, requestHeaders(), done, done);
 }
 
-// Request shape
-function requestShape() {
-    console.log(TAG + ": Shape button pressed. Attempting to get a shape response from the Approov shapes server...");
-    updateDisplay("Checking app authenticity...", "approov.png");
-    cordova.plugin.http.get(SHAPE_URL, {}, {"Api-Key": API_KEY},
-        (response) => {
-            try {
-                var shape = JSON.parse(response.data).shape.toLowerCase();
-                console.log(TAG + ": Received a shape response from the Approov shapes server: " + shape);
-                updateDisplay("200: OK", shape + ".png");
-            } catch(e) {
-                console.error(TAG + ": Malformed shape response, error: " + e.message);
-                console.error(TAG + ": in: " + JSON.stringify(response));
-                updateDisplay(e.message, "confused.png");
-            }
-        },
-        (response) => {
-            console.log(TAG + ": Error on shape request: " + response.status);
-            updateDisplay("" + response.status + ": " + response.error, "confused.png");
-        });
-}
-
-// Update the displayed text and image
-function updateDisplay(text, image) {
-    if (text != null) {
-        var display = document.getElementById("text");
-        display.innerHTML = text;
-    }
-    if (image != null) {
-        var display = document.getElementById("image");
-        if (image == "") {
-            display.src = ""
-        } else {
-            var newImage = new Image;
-            newImage.onload = function () {
-                display.src = this.src;
-            }
-            newImage.src = "img/" + image;
-        }
-    }
+// Stops a request that timed out
+function abortRequest(requestId) {
+    cordova.plugin.http.abort(requestId, () => {}, () => {});
 }
