@@ -4,6 +4,11 @@
 
 The sample app, Shapes, asks an API for a random shape. Right now, anyone who copies the app's API key gets a shape too. **After this tutorial, only your app does.**
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="readme-images/how-it-works-dark.svg">
+  <img alt="Now the Shapes app and anyone with a copied API key both get a shape. After this tutorial the app proves to the Approov cloud that it is genuine, gets a token and sends it with each request, so a copied key is rejected." src="readme-images/how-it-works-light.svg">
+</picture>
+
 ## How the Advanced HTTP plugin works
 
 You don't change your networking code. The Approov plugin replaces `cordova-plugin-advanced-http` and keeps its interface, so your `cordova.plugin.http` calls stay as they are. Once you start Approov, the plugin adds what Approov needs to each request. In this tutorial that is a plugin swap in step 2 and the initialize lines in step 5.
@@ -17,7 +22,10 @@ The plugin source is in [`plugins/approov-advanced-http`](plugins/approov-advanc
 
 ## What you will do
 
-The API checks only the API key at first. From step 7 it also checks an Approov token. In step 8 the API key moves out of the app.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="readme-images/journey-dark.svg">
+  <img alt="What the API checks as you go: API key only at step 1, an Approov token from step 7, and at step 8 the API key is delivered at runtime as a secure string." src="readme-images/journey-light.svg">
+</picture>
 
 Eight steps, about 20 minutes. Each line of code you change is marked with a `STEP` comment and its number.
 
@@ -218,6 +226,11 @@ If Approov stops a request, the card says **Not sent** and why. **Say hello** go
 </details>
 
 ## Prove it's your app
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="readme-images/part-token-dark.svg">
+  <img alt="The app proves to the Approov cloud that it is genuine and gets a token. Its request carries the API key and the Approov token, and the Shapes API checks both." src="readme-images/part-token-light.svg">
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="readme-images/step-7-dark.svg">
