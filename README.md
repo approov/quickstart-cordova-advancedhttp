@@ -34,7 +34,7 @@ Eight steps, about 20 minutes. Each line of code you change is marked with a `ST
 * An Approov account. Your **config string** is in your onboarding email.
 * The [Approov CLI](https://docs.approov.io/getting-started/cli-installation/), signed in. Step 8 needs an admin role.
 * [Node.js](https://nodejs.org/) and the [Cordova CLI](https://cordova.apache.org/docs/en/latest/guide/cli/) 13.0.0 or later.
-* For Android: [Android Studio](https://developer.android.com/studio) with Android SDK Platform 34 and Build Tools 34.0.0, `ANDROID_HOME` set, JDK 17 or later, and [Gradle](https://gradle.org/install/) on your `PATH`. An emulator or phone with Android 7.0 (API 24) or later.
+* For Android: [Android Studio](https://developer.android.com/studio) with Android SDK Platform 34 and Build Tools 34.0.0, `ANDROID_HOME` set, JDK 17 or 21, and [Gradle](https://gradle.org/install/) on your `PATH`. An emulator or phone with Android 7.0 (API 24) or later.
 * For iOS: Xcode, [CocoaPods](https://cocoapods.org/), and a simulator or iPhone with iOS 15 or later.
 * This repo:
 
